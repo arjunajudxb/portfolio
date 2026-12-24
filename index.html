@@ -4322,7 +4322,7 @@ requestAnimationFrame(sysCheck);
   /* ---------- 1. who's visiting? ---------- */
   (function(){
     const home = $('#home'); if (!home) return;
-    const eye = home.querySelector('.greet') || [...home.querySelectorAll('p')].find(p => /Building the systems/.test(p.textContent));
+    const eye = [...home.querySelectorAll('p')].find(p => /Building the systems/.test(p.textContent)); // the hero text column, not the greeting (which now sits top right)
     const col = eye && eye.parentNode; if (!col) return;
     const P = {
       recruiter: { line: 'Hiring is where Arjun started: 1,000+ roles filled, 3\u20134 weeks cut from time to hire and a 90% offer acceptance rate.', jumps: [['Impact', '#impact'], ['Try the hiring demo', '#demo'], ['What colleagues say', '#recommendations']], cta: 'Talk about a role' },
